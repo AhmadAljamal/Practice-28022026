@@ -1,37 +1,45 @@
-/* 1. Reset margins and padding to fix white space */
+/* 1. Reset margins and padding */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* 2. Sticky Footer Logic */
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
     background-color: #ffffff;
-    min-height: 100vh;
+    
+    /* These 3 lines make the footer stick to bottom */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+
+main {
+    flex: 1; /* This pushes the footer down by taking up all empty space */
 }
 
 /* Header Styles */
 header { 
     background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    padding: 10px 0;
+    /* padding: 10px 0; */
     width: 100%;
-    margin-bottom: 2em; 
+    margin-bottom: 2em;
 }
 
 .header-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1200px;
+    /* max-width: 100%; */
     margin: 0 auto;
-    padding: 0 20px; /* Space on the sides */
+    padding: 0 20px;
 }
 
 header img {
-    height: 50px;
-    background: transparent;
+    height: 100px;
 }
 
 header button {
@@ -63,36 +71,12 @@ header button:hover {
     margin-bottom: 10px;
 }
 
-.cta-link {
-    color: blue;
-    text-decoration: underline;
-    margin-top: 15px;
-}
-
-/* Photo Grid */
-.photos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    padding: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.photos_img img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
 /* Footer Styles */
 footer {
     background-color: #f4f4f4;
     padding: 40px 20px;
-    margin-top: 40px;
     text-align: center;
+    width: 100%;
 }
 
 .footer-content {
@@ -115,6 +99,23 @@ footer {
     color: #666;
     border-top: 1px solid #ddd;
     padding-top: 20px;
+}
+
+/* Photo Grid (for index page) */
+.photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.photos_img img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
 /* Mobile Responsive */
